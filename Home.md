@@ -61,7 +61,7 @@ SQL Query :
 UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`id` = ?
 ```
 but, what if the column name was not id?
-####Passing the column name and id
+####Passing the column name and value
 you can pass an array of two items to `update` method as a third parameter : the first item in the array is the column name and the second item is the column value. The `update()` method in DB class will understand that you wanna update the table where the column name equals the value. Like this : 
 ```php
 $db->update('mytable',
@@ -70,6 +70,21 @@ $db->update('mytable',
 		'last_name' => 'Hendy',
 		'age'	=> 23
 	],['id',1]);
+```
+SQL Query :
+```sql
+UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`id` = ?
+```
+but, what if we need to use another operator?
+####Passing column name, operator and value
+You can pass an array of three items into `update()` method as a third parameter.The first item of the array is the column name as string, the second one is the operator as a string and the third item is the value, like this :
+```php
+$db->update('mytable',
+	[ 
+		'first_name' => 'Zizo',
+		'last_name' => 'Atia',
+		'age'	=> 23
+	],['age','>',22]);
 ```
 SQL Query :
 ```sql
