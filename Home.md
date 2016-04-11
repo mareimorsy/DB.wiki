@@ -24,4 +24,4 @@ Then you have to instantiate the class like this
 ```php
 $db = DB::getInstance();
 ```
-Now, `$db` object is a new instance of DB class, we're gonna use this object to deal with our database, and you can create objects as you wish (don't worry about connections because i'm using Singleton design pattern 
+Now, `$db` object is a new instance of DB class, we're gonna use this object to deal with our database, and you can create many objects as you want (don't worry about connections because i'm using Singleton design pattern so whatever you create new objects it returns the same connection) . 
