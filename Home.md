@@ -25,3 +25,13 @@ Then you have to instantiate the class like this
 $db = DB::getInstance();
 ```
 Now, `$db` object is a new instance of DB class, we're gonna use this object to deal with our database, and you can create many objects as you want (don't worry about connections because i'm using Singleton design pattern so whatever you create new objects it returns the same connection) . 
+### Insert values to a table
+use the `insert()` method to insert values to a table, and it takes 2 parameters : the first one is `$table_name` and the second one is an associative array `$fields[]` so the key of that array is the column name in the table and the value of that array is the value that you wanna insert at that column.
+```php
+$db->insert('mytable',
+	[
+		'first_name' => 'Marei',
+		'last_name' => 'Morsy',
+		'Age'	=> 22
+	]);
+```
