@@ -7,3 +7,12 @@ This DB class use PDO prepared statements to provide highly levels of protection
 The syntax is really simple, and there are many ways to do the same query, so you can use the way you like ;)
 * Well Documented :
 Everything you wanna know about this class is here and organized very well, so you can find it easily.
+
+## Usage
+After downloading the class extract it into your root directory and then open it to adjust the default settings like Host, DB name, DB user and DB password.
+`
+	const HOST = 'localhost';
+	const USER = 'root';
+	const PASSWORD = '';
+	const DB = 'mydb';
+`
