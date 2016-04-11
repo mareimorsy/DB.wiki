@@ -10,9 +10,9 @@ Everything you wanna know about this class is here and organized very well, so y
 
 ## Usage
 After downloading the class extract it into your root directory and then open it to adjust the default settings like Host, DB name, DB user and DB password.
-`
+<code>
 	const HOST = 'localhost';
 	const USER = 'root';
 	const PASSWORD = '';
 	const DB = 'mydb';
-`
+</code>
