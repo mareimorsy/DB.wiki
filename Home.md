@@ -35,3 +35,7 @@ $db->insert('mytable',
 		'Age'	=> 22
 	]);
 ```
+To see the SQL query that have executed, use the `getSQL()` Method like this:
+```php
+echo $db->getSQL();
+```
