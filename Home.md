@@ -2,4 +2,8 @@
 DB class is a simple query builder class to increase your productivity, you can't imagine how much time you're gonna save if you're using this class
 ## Features
 * Totally Secured
-This DB class use PDO prepared statements to provide highly levels of protection against  
+This DB class use PDO prepared statements to provide highly levels of protection against SQL Injection attacks
+* Easy Usage
+The syntax is really simple, and there are many ways to do the same query, so you can use the way you like ;)
+* Well Documented
+Everything you wanna know about this class is here and organized, so you can find it easily.
