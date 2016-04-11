@@ -160,3 +160,16 @@ SQL Query :
 ```sql
 UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`id` = ? AND `mytable`.`first_name` = ?
 ```
+As you see, if you provide the where method with 2 parameters it will understand that you wanna update the table where the column name is the first parameter where it is equal to the value of the second parameter. And also if you noticed that the second where becomes 'AND' in the query.
+```php
+$db->update('mytable',
+	[
+		'first_name' => 'Ali',
+		'last_name' => 'Hamdy',
+		'age'	=> 30
+	])->where(1)->where('age','>',20)->run();
+```
+SQL Query :
+```sql
+UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`id` = ? AND `mytable`.`age` > ?
+```
