@@ -132,3 +132,31 @@ SQL Query :
 ```sql
 UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`age` >= ? AND `mytable`.`id` = ?
 ```
+### Another way to update using `where()` method
+`where()` method holds three parameters the second and the third are optional, if you passed only one parameter, the `where()` method will understand that there's a field called id and you wanna update the table where its id equals to that parameter like this : 
+```php
+$db->update('mytable',
+	[
+		'first_name' => 'Ashraf',
+		'last_name' => 'Hefny',
+		'age'	=> 28
+	])->where(1)->run();
+```
+SQL Query :
+```sql
+UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`id` = ?
+```
+We use `run()` method to execute the query, that means you can use `getSQL()` method to check the query before you execute it without `run()`.
+You can use more than one `where()` method the same way like this :
+```php
+$db->update('mytable',
+	[
+		'first_name' => 'Osama',
+		'last_name' => 'El-Zero',
+		'age'	=> 30
+	])->where(1)->where('first_name','Ashraf')->run();
+```
+SQL Query :
+```sql
+UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`id` = ? AND `mytable`.`first_name` = ?
+```
