@@ -93,3 +93,42 @@ UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable
 but, what if we wanna add more than one where condition?
 ####passing more than one where condition
 You can pass an array of arrays(nested array) as a third parameter to `update()` method, each array holds three items : the column name as a string, the operator and the value. The second and the third items are optional, so you can pass only the id as an array, or you can pass an array of two items : the column name and the value. And here is some examples of passing an array : 
+##### Example 1 : 
+```php
+$db->update('mytable',
+	[
+		'first_name' => 'Omar',
+		'last_name' => 'Saqr',
+		'age'	=> 23
+	],[ [1] ]);
+```
+SQL Query :
+```sql
+UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`id` = ?
+```
+##### Example 2 : 
+```php
+$db->update('mytable',
+	[
+		'first_name' => 'Ahmed',
+		'last_name' => 'Helmy',
+		'age'	=> 21
+	],[ ['age',18], [1] ]);
+```
+SQL Query :
+```sql
+UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`age` = ? AND `mytable`.`id` = ?
+```
+##### Example 3 : 
+```php
+$db->update('mytable',
+	[
+		'first_name' => 'Ahmed',
+		'last_name' => 'Ashraf',
+		'age'	=> 21
+	],[ ['age','>=', 18], [1] ]);
+```
+SQL Query :
+```sql
+UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`age` >= ? AND `mytable`.`id` = ?
+```
