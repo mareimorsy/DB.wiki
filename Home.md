@@ -56,7 +56,10 @@ $db->update('mytable',
 		'age'	=> 26
 	],1);
 ```
-Output :
+SQL Query :
 ```sql
 UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`id` = ?
 ```
+but, what if the column name was not id?
+####Passing the column name and id
+you can pass an array of two items to `update` method as a third parameter : the first item in the array is the column name and the second item is the column value. The `update()` method in 
