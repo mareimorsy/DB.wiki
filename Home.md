@@ -32,10 +32,14 @@ $db->insert('mytable',
 	[
 		'first_name' => 'Marei',
 		'last_name' => 'Morsy',
-		'Age'	=> 22
+		'age'	=> 22
 	]);
 ```
 To see the SQL query that have executed, use the `getSQL()` Method like this:
 ```php
 echo $db->getSQL();
+```
+Output :
+```sql
+INSERT INTO `mytable` (`first_name`, `last_name`, `age`) VALUES (?, ?, ?)
 ```
