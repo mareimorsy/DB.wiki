@@ -173,3 +173,18 @@ SQL Query :
 ```sql
 UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`id` = ? AND `mytable`.`age` > ?
 ```
+Now what if we wanted to add OR to our where clause?
+###How to use `orWhere()` method?
+`orWhere()` acts exactly like `where()` method and it takes the same parameters it's like 'OR' in SQL and you can use both methods together like this : 
+```php
+$db->update('mytable',
+	[
+		'first_name' => 'Muhammad',
+		'last_name' => 'Mustafa',
+		'age'	=> 21
+	])->where('age','<=',20)->orWhere(1)->run();
+```
+SQL Query :
+```sql
+UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`age` <= ? OR `mytable`.`id` = ?
+```
