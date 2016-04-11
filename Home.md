@@ -2,7 +2,7 @@
 DB class is a simple query builder class in PHP to increase your productivity, you can't imagine how much time you're gonna save if you're using this class! .
 ## Features
 * Totally Secured :
-This DB class use PDO prepared statements to provide highly levels of protection against SQL Injection attacks
+This DB class uses PDO prepared statements to provide high levels of protection against SQL Injection attacks
 * Easy Usage :
 The syntax is really simple, and there are many ways to do the same query, so you can use the way you like ;)
 * Well Documented :
@@ -24,7 +24,7 @@ Then you have to instantiate the class like this
 ```php
 $db = DB::getInstance();
 ```
-Now, `$db` object is a new instance of DB class, we're gonna use this object to deal with our database, and you can create many objects as you want (don't worry about connections because i'm using Singleton design pattern so whatever you create new objects it returns the same connection) . 
+Now, `$db` object is a new instance of DB class, we're gonna use this object to deal with our database, and you can create many objects as you want (don't worry about connections because i'm using Singleton design pattern so whenever you create new objects it returns the same connection) . 
 ### Insert values to a table
 use the `insert()` method to insert values to a table, and it takes 2 parameters : the first one is `$table_name` and the second one is an associative array `$fields[]` so the key of that array is the column name in the table and the value of that array is the value that you wanna insert at that column.
 ```php
@@ -62,7 +62,7 @@ UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable
 ```
 but, what if the column name was not id?
 ####Passing the column name and value
-you can pass an array of two items to `update` method as a third parameter : the first item in the array is the column name and the second item is the column value. The `update()` method in DB class will understand that you wanna update the table where the column name equals the value. Like this : 
+you can pass an array of two items to `update` method as a third parameter : the first item in the array is the column name and the second item is the column value. The `update()` method in DB class will understand that you wanna update the table where the column name is equal to the value. Like this : 
 ```php
 $db->update('mytable',
 	[
@@ -77,7 +77,7 @@ UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable
 ```
 but, what if we need to use another operator?
 ####Passing column name, operator and value
-You can pass an array of three items into `update()` method as a third parameter.The first item of the array is the column name as string, the second one is the operator as a string and the third item is the value, like this :
+You can pass an array of three items to `update()` method as a third parameter.The first item of the array is the column name as string, the second one is the operator as a string and the third item is the value, like this :
 ```php
 $db->update('mytable',
 	[ 
