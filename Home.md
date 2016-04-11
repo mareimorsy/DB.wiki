@@ -44,4 +44,5 @@ Output :
 INSERT INTO `mytable` (`first_name`, `last_name`, `age`) VALUES (?, ?, ?)
 ```
 ### Update table values
-To update the table use `update()` method it holds 3 parameters : the first one is the table name, the second one is an associative array of the table values that you wanna update and the third parameter is optional, you can use it to state the
+To update the table use `update()` method it holds 3 parameters : the first one is the table name, the second one is an associative array of the table values that you wanna update and the third parameter is optional, you can use it to state the update condition like WHERE clause in SQL.
+DB class provides so many ways to do the same queries for example : the third parameter in `update()` method you can do one of the following methods : 
