@@ -16,3 +16,12 @@ After downloading the class extract it into your root directory and then open it
 	const PASSWORD = '';
 	const DB = 'mydb';
 ```
+To use the class, just include it into your project files like this
+```php
+include 'DB.php';
+```
+Then you have to instantiate the class like this
+```php
+$db = DB::getInstance();
+```
+Now, `$db` object is a new instance of DB class, we're gonna use this object to deal with our database, and you can create objects as you wish (don't worry about connections because i'm using Singleton design pattern 
