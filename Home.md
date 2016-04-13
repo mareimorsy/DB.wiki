@@ -229,3 +229,20 @@ $db->delete('mytable', [ ['age', '<', 18], [1] ]);
 SQL Query :
 ```sql
 DELETE FROM `mytable` WHERE `mytable`.`age` < ? AND `mytable`.`id` = ?
+```
+And you can use `where()` and `orWhere()` with `delete()` like this : 
+```php
+$db->delete('mytable')->where(1)->exec();
+```
+SQL Query :
+```sql
+DELETE FROM `mytable` WHERE `mytable`.`id` = ?
+```
+To delete all rows from table : 
+```php
+$db->delete('mytable')->exec();
+```
+SQL Query :
+```sql
+DELETE FROM `mytable`
+```
