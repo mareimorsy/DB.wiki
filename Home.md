@@ -295,4 +295,23 @@ SQL Query :
 ```sql
 SELECT * FROM `mytable` LIMIT 10 OFFSET 20
 ```
-It will return only 10 records, start on record 21 (OFFSET 20)
+It will return only 10 records, start on record 21 (OFFSET 20).
+####Using `where()` and `orWhere()` with selection : 
+You can use `where()` or `orWhere()` methods with selection like this : 
+```php
+$rows = $db->table('mytable')->where(1)->get();
+```
+SQL Query :
+```sql
+SELECT * FROM `mytable` WHERE `mytable`.`id` = ?
+```
+###Using Raw Queries : 
+I bet that you asked what if I wanted to execute more complected queries?
+that's why I created `query()` method, it holds two parameters the first one is SQL query as a string, and the second one is the values that you wanna pass to query as an array. And here is how can you use `query()` method : 
+```php
+$rows = $db->table('mytable')->where(1)->get();
+```
+SQL Query :
+```sql
+SELECT * FROM `mytable` WHERE `mytable`.`id` = ?
+```
