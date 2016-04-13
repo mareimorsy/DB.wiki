@@ -248,7 +248,7 @@ SQL Query :
 DELETE FROM `mytable`
 ```
 ###Selection
-Use `get()` method to retrieve data from table, but you have to define the table first using `table()` method like this : 
+Use `get()` method to retrieve data from table, but you have to define the table first using `table()` method, it takes the table name as only parameter like this : 
 ```php
 $rows = $db->table('mytable')->get();
 ```
@@ -269,3 +269,6 @@ Marei - Morsy
 Mohammed - Gharib 
 Ahmed - Hendy 
 ```
+#### `select()` Method : 
+If you want to select a specific column(s) use `select()` method, it holds table name as a string parameter separated by `,` like this : 
+  
