@@ -140,13 +140,13 @@ $db->update('mytable',
 		'first_name' => 'Ashraf',
 		'last_name' => 'Hefny',
 		'age'	=> 28
-	])->where(1)->run();
+	])->where(1)->exec();
 ```
 SQL Query :
 ```sql
 UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`id` = ?
 ```
-We use `run()` method to execute the query, that means you can use `getSQL()` method to check the query before you execute it without `run()`.
+We use `exec()` method to execute the query, that means you can use `getSQL()` method to check the query before you execute it without `exec()`.
 You can use more than one `where()` method the same way like this :
 ```php
 $db->update('mytable',
@@ -154,7 +154,7 @@ $db->update('mytable',
 		'first_name' => 'Osama',
 		'last_name' => 'El-Zero',
 		'age'	=> 30
-	])->where(1)->where('first_name','Ashraf')->run();
+	])->where(1)->where('first_name','Ashraf')->exec();
 ```
 SQL Query :
 ```sql
@@ -167,7 +167,7 @@ $db->update('mytable',
 		'first_name' => 'Ali',
 		'last_name' => 'Hamdy',
 		'age'	=> 30
-	])->where(1)->where('age','>',20)->run();
+	])->where(1)->where('age','>',20)->exec();
 ```
 SQL Query :
 ```sql
@@ -182,7 +182,7 @@ $db->update('mytable',
 		'first_name' => 'Muhammad',
 		'last_name' => 'Mustafa',
 		'age'	=> 21
-	])->where('age','<=',20)->orWhere(1)->run();
+	])->where('age','<=',20)->orWhere(1)->exec();
 ```
 SQL Query :
 ```sql
