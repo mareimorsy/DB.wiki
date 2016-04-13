@@ -307,11 +307,12 @@ SELECT * FROM `mytable` WHERE `mytable`.`id` = ?
 ```
 ###Using Raw Queries : 
 I bet that you asked what if I wanted to execute more complected queries?
-that's why I created `query()` method, it holds two parameters the first one is SQL query as a string, and the second one is the values that you wanna pass to query as an array. And here is how can you use `query()` method : 
+that's why I created `query()` method, it holds two parameters the first one is SQL query as a string, and the second one is the values that you wanna pass to query as an array. And here is how you can use `query()` method : 
 ```php
-$rows = $db->table('mytable')->where(1)->get();
+$sql = "SELECT * FROM mytable WHERE id = ?";
+$rows = $db->query($sql, [1]);
 ```
 SQL Query :
 ```sql
-SELECT * FROM `mytable` WHERE `mytable`.`id` = ?
+SELECT * FROM mytable WHERE id = 1
 ```
