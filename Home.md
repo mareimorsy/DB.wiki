@@ -1,4 +1,4 @@
-# Welcome to my DB class wiki!
+# Welcome to Marei's DB class wiki!
 DB class is a simple query builder class in PHP to increase your productivity, you can't imagine how much time you're gonna save if you're using this class! .
 ## Features
 * Totally Secured :
@@ -272,11 +272,27 @@ Ahmed - Hendy
 #### `select()` Method : 
 If you want to select a specific column(s) use `select()` method, it holds column names as a string parameter separated by `,` like this : 
 ```php
-$rows = $db->table('mytable')->select('FName, LName')->get();
+$rows = $db->table('mytable')->select('first_name, last_name')->get();
 ```
 SQL Query :
 ```sql
-SELECT `first_name`, ` last_name` FROM `mytable`
+SELECT `first_name`, `last_name` FROM `mytable`
 ```
 #### `limit()` Method : 
-The `limit()` method makes it easy to code multi page results or pagination, and it is very useful on large tables. Returning a large number of records can impact on performance. It takes two parameters the first one is used to specify the number of records to return. And the second one is optional
+The `limit()` method makes it easy to code multi page results or pagination, and it is very useful on large tables. Returning a large number of records can impact on performance. It takes two parameters the first one is used to specify the number of records to return. And the second one is optional to pass the offset. And you can use it like this : 
+```php
+$rows = $db->table('mytable')->limit(10)->get();
+```
+SQL Query :
+```sql
+SELECT * FROM `mytable` LIMIT 10
+```
+It will return the first 10 records.
+```php
+$rows = $db->table('mytable')->limit(10, 20)->get();
+```
+SQL Query :
+```sql
+SELECT * FROM `mytable` LIMIT 10 OFFSET 20
+```
+It will return only 10 records, start on record 21 (OFFSET 20)
