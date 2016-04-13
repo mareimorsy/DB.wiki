@@ -270,5 +270,13 @@ Mohammed - Gharib
 Ahmed - Hendy 
 ```
 #### `select()` Method : 
-If you want to select a specific column(s) use `select()` method, it holds table name as a string parameter separated by `,` like this : 
-  
+If you want to select a specific column(s) use `select()` method, it holds column names as a string parameter separated by `,` like this : 
+```php
+$rows = $db->table('mytable')->select('FName, LName')->get();
+```
+SQL Query :
+```sql
+SELECT `first_name`, ` last_name` FROM `mytable`
+```
+#### `limit()` Method : 
+The `limit()` method makes it easy to code multi page results or pagination, and it is very useful on large tables. Returning a large number of records can impact on performance. It takes two parameters the first one is used to specify the number of records to return. And the second one is optional
