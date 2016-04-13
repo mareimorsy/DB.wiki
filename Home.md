@@ -230,7 +230,8 @@ SQL Query :
 ```sql
 DELETE FROM `mytable` WHERE `mytable`.`age` < ? AND `mytable`.`id` = ?
 ```
-And you can use `where()` and `orWhere()` with `delete()` like this : 
+####Using `where()` with `Delete()` :
+You can use `where()` and `orWhere()` with `delete()` like this : 
 ```php
 $db->delete('mytable')->where(1)->exec();
 ```
@@ -245,4 +246,26 @@ $db->delete('mytable')->exec();
 SQL Query :
 ```sql
 DELETE FROM `mytable`
+```
+###Selection
+Use `get()` method to retrieve data from table, but you have to define the table first using `table()` method like this : 
+```php
+$rows = $db->table('mytable')->get();
+```
+SQL Query :
+```sql
+SELECT * FROM `mytable`
+```
+it returns an associative array of arrays, each array represents a row of the table, so you can use `foreach` to loop throw `$rows` array and get each row separately like this : 
+ ```php
+foreach ($rows as $row) {
+	echo " {$row['first_name']} - {$row['last_name']} <br>";
+}
+```
+Output : 
+
+```plain
+Marei - Morsy 
+Mohammed - Gharib 
+Ahmed - Hendy 
 ```
