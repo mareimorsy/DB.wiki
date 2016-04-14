@@ -315,6 +315,7 @@ Array
     [lastPage] => 5
 )
 ```
+It will return an associative array of useful information you might need to know like the current, previous, next and last page. And if there's no previous or next page its value would be null.
 ####Using `where()` and `orWhere()` with selection : 
 You can use `where()` or `orWhere()` methods with selection like this : 
 ```php
