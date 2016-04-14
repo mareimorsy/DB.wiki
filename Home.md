@@ -297,11 +297,24 @@ SELECT * FROM `mytable` LIMIT 10 OFFSET 20
 ```
 It will return only 10 records, start on record 21 (OFFSET 20).
 #### Easy pagination with `paginate()` method : 
-Using `paginate()` method, pagination has never been easier!. You can use `paginate()` method with all selection methods like `table()` and `select()` instead of `get()`, it takes two parameters : the first one is page number starting from 1 as integer and the second one is used to specify the number of records to return `paginate($page, $limit)` and you can use it exactly like `get()` method and here is an example of how you can use it : 
+Now after using `paginate()` method, pagination has never been easier!. You can use `paginate()` method with all selection methods like `table()` and `select()` instead of `get()`, it takes two parameters : the first one is page number starting from 1 as integer and the second one is used to specify the number of records to return `paginate($page, $limit)` and you can use it exactly like `get()` method and here is an example of how you can use it : 
 ```php
-$rows = $db->table('mytable')->paginate(1, 5);
+$rows = $db->table('mytable')->paginate(2, 5);
 ```
-That means we want to return only 5 records from the first page, and to get more information about what is going on behind the scenes, use `PaginationInfo()` method
+That means we want to return only 5 records from the second page and it will return only 5 records, start on record 6 up to 10. To get more information about what is going on behind the scenes, use `PaginationInfo()` method for more details like this: 
+```php
+print_r( $db->paginationInfo() );
+```
+Output : 
+```plain
+Array
+(
+    [previousPage] => 1
+    [currentPage] => 2
+    [nextPage] => 3
+    [lastPage] => 5
+)
+```
 ####Using `where()` and `orWhere()` with selection : 
 You can use `where()` or `orWhere()` methods with selection like this : 
 ```php
