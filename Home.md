@@ -43,6 +43,21 @@ Output :
 ```sql
 INSERT INTO `mytable` (`first_name`, `last_name`, `age`) VALUES (?, ?, ?)
 ```
+#### Get the last ID inserted : 
+You can get the last ID inserted using `lastInsertedId()` method, or you can get the return of `insert()` method like this : 
+```php
+$lastID = $db->insert('mytable',
+	[
+		'first_name' => 'Marei',
+		'last_name' => 'Morsy',
+		'age'	=> 22
+	]);
+echo $lastID;
+```
+And here is how to use `lastInsertedId()` after using `update()` method : 
+```php
+echo $db->lastInsertedId();
+```
 ### Update table values
 To update the table use `update()` method it holds 3 parameters : the first one is the table name, the second one is an associative array of the table values that you wanna update and the third parameter is optional, you can use it to state the update condition like WHERE clause in SQL.
 DB class provides so many ways to do the same queries for example : the third parameter in `update()` method you can do one of the following methods : 
