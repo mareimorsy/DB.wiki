@@ -325,6 +325,11 @@ SQL Query :
 ```sql
 SELECT * FROM `mytable` WHERE `mytable`.`id` = ?
 ```
+####Count selected rows
+Use `getCount()` method to get the total number of rows returned of the last query. and you can use it after selection like this : 
+```php
+echo $db->getCount();
+```
 ###Using Raw Queries : 
 I bet that you asked what if I wanted to execute more complected queries?
 that's why I created `query()` method, it holds two parameters the first one is SQL query as a string, and the second one is the values that you wanna pass to query as an array. And here is how you can use `query()` method : 
