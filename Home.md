@@ -223,21 +223,13 @@ DELETE FROM `mytable` WHERE `mytable`.`first_name` = ?
 ```
 ####Example 3 : 
 ```php
-$db->delete('mytable',1);
-```
-SQL Query :
-```sql
-DELETE FROM `mytable` WHERE `mytable`.`id` = ?
-```
-####Example 4 : 
-```php
 $db->delete('mytable', ['age', '<', 18]);
 ```
 SQL Query :
 ```sql
 DELETE FROM `mytable` WHERE `mytable`.`age` < ?
 ```
-####Example 5 : 
+####Example 4 : 
 ```php
 $db->delete('mytable', [ ['age', '<', 18], [1] ]);
 ```
