@@ -359,6 +359,8 @@ If you want to get a specific row from `MareiCollection` use `getItem()` method 
 echo $db->table("users")->get()->getItem(0);
 ```
 print the first row at users table as JSON
+#### `Qget()` Method :
+`Qget()` method works exactly like get method but without all `MareiCollecton` functionality like print the result as JSON and other methods like `toArray()`, `toJSON()`, `first()`, `last()` and `getItem()` .
 #### `select()` Method : 
 If you want to select a specific column(s) use `select()` method, it holds column names as a string parameter separated by `,` like this : 
 ```php
