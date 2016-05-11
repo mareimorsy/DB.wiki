@@ -360,7 +360,18 @@ echo $db->table("users")->get()->getItem(0);
 ```
 print the first row at users table as JSON
 #### `Qget()` Method :
-`Qget()` method works exactly like get method but without all `MareiCollecton` functionality like print the result as JSON and other methods like `toArray()`, `toJSON()`, `first()`, `last()` and `getItem()` .
+`Qget()` method works exactly like get method but without all `MareiCollecton` functionality like print the result as JSON and other methods like `toArray()`, `toJSON()`, `first()`, `last()` and `getItem()`. if you really care about performance `Qget()` is what you need to use. And you can use it like this :
+```php
+$users = $db->table("users")->Qget();
+foreach ($users as $user) {
+	echo $user->first_name;
+}
+```
+To print the result of `Qget()` as JSON just use `json_encode($Qget_result);` like this :
+```php
+$users = $db->table("users")->Qget();
+echo json_encode($users);
+``` 
 #### `select()` Method : 
 If you want to select a specific column(s) use `select()` method, it holds column names as a string parameter separated by `,` like this : 
 ```php
@@ -408,6 +419,11 @@ Array
 )
 ```
 It will return an associative array of useful information you might need to know like the current, previous, next and last page. And if there's no previous or next page its value would be null.
+#### `Qpaginate()` Method :
+`Qpaginate()` method works exactly like `paginate()` method but without all `MareiCollecton` functionality like print the result as JSON and other methods like `toArray()`, `toJSON()`, `first()`, `last()` and `getItem()`. if you really care about performance `Qget()` is what you need to use. And you can use it like this :
+```php
+$rows = $db->table('mytable')->paginate(2, 5);
+```
 ####Using `where()` and `orWhere()` with selection : 
 You can use `where()` or `orWhere()` methods with selection like this : 
 ```php
