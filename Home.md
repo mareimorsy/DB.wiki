@@ -1,5 +1,5 @@
-# Welcome to Marei's DB class wiki!
-DB class is a simple query builder class in PHP to increase your productivity, you can't imagine how much time you're gonna save if you're using this class! .
+# Welcome to Marei's DB class V 1.0
+MareiDB class is a simple query builder class in PHP to increase your productivity, you can't imagine how much time you're gonna save if you're using this class! .
 ## Features
 * Totally Secured :
 This DB class uses PDO prepared statements to provide high levels of protection against SQL Injection attacks
@@ -9,12 +9,24 @@ The syntax is really simple, and there are many ways to do the same query, so yo
 Everything you wanna know about this class is here and organized very well, so you can find it easily.
 
 ## Usage
-After downloading the class extract it into your root directory and then open it to adjust the default settings like Host, DB name, DB user and DB password.
+After downloading the class from [here](https://raw.githubusercontent.com/mareimorsy/DB/master/DB.php) save it into your root directory and then open it to adjust the basic configurations for your DB connection like host, database name, DB username and DB password. And also you can easily define your current development environment to `development` or `production`.
 ```php
-	const HOST = 'localhost';
-	const USER = 'root';
-	const PASSWORD = '';
-	const DB = 'mydb';
+//current development environment
+"env" => "development",
+//Localhost
+"development" => [
+					"host" => "localhost",
+					"database" => "test",
+					"username" => "root",
+					"password" => ""
+				 ],
+//Server
+"production"  => [
+					"host" => "",
+					"database" => "",
+					"username" => "",
+					"password" => ""
+				 ]
 ```
 To use the class, just include it into your project files like this
 ```php
