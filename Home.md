@@ -172,7 +172,7 @@ SQL Query :
 ```sql
 UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`age` >= ? AND `mytable`.`id` = ?
 ```
-or you can do this `[ ['age >= ', 18], [1] ]` to get the same result.
+Or you can do `[ ['age >= ', 18], [1] ]` to get the same result.
 ### Another way to update using `where()` method
 `where()` method holds three parameters the second and the third are optional, if you passed only one parameter, the `where()` method will understand that there's a field called id and you wanna update the table where its id equals to that parameter like this : 
 ```php
@@ -228,6 +228,22 @@ $db->update('mytable',
 SQL Query :
 ```sql
 UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`age` <= ? OR `mytable`.`id` = ?
+```
+And also you can pass an array of where clauses to `where()` or `orWhere()` method like this :
+```php
+->where([ ['first_name', 'Marei'], ['age >=', 18], [1] ])->exec();
+```
+SQL would be like this :
+```sql
+WHERE `first_name` = ? AND age >= ? AND id = ?
+```
+You can also use a combination of `where()` and `orWhere()` methods whith single caluse or with a group of where clauses like this :
+```php
+->where([ ['first_name', 'Marei'], ['age >=', 18]])->where(1)->orWhere([ [5], ['last_name', 'Morsy'] ])->exec();
+```
+SQL would be like this :
+```sql
+WHERE `first_name` = ? AND age >= ? AND `id` = ? OR `id` = ? Or `last_name` = ?
 ```
 ###Delete values from table
 use `delete()` method to delete rows from table, it holds 2 parameters, the first one is table name and the second one is optional, it acts exactly like the third parameter in `update()` method so, you can pass only the id as integer value, you can pass an array of the field name and the value, you can pass an array of the field name and parameter and value, you can pass an array of arrays of where clauses. And here are some examples of how to use `delete()` method : 
