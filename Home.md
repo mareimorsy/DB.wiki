@@ -331,7 +331,32 @@ echo $users;
 }
 ```
 To get users as JSON and if you just echo the result, Marei DB class is smart enough to understand that you want to return a JSON, so you can get the same result in one single line like this :
-
+```php
+echo $db->table("users")->get();
+```
+To print users table as JSON
+```php
+echo $db->table("users")->get()->first();
+```
+To print the first row at users table as JSON
+```php
+echo $db->table("users")->get()->last();
+```
+To print the last row at users table as JSON
+```php
+echo $db->table("users")->get()->first()->first_name;
+```
+To print the first name of the first user, you can also do it like this :
+```php
+$first_user = $db->table("users")->get()->first();
+echo $first_user->first_name;
+```
+Or you can do it like this :
+```php
+$first_user = $db->table("users")->get()->first()->toArray();
+echo $first_user['first_name'];
+```
+If you want to 
 #### `select()` Method : 
 If you want to select a specific column(s) use `select()` method, it holds column names as a string parameter separated by `,` like this : 
 ```php
