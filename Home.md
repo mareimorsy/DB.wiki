@@ -117,6 +117,19 @@ SQL Query :
 ```sql
 UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`age` > ?
 ```
+you can also do the same query by only 2 items in the array like this :
+```php
+$db->update('mytable',
+	[ 
+		'first_name' => 'Ahmed',
+		'last_name' => 'Mansour',
+		'age'	=> 27
+	],['age >= ',22]);
+```
+SQL Query :
+```sql
+UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE age >= ?
+```
 but, what if we wanna add more than one where condition?
 ####passing more than one where condition
 You can pass an array of arrays(nested array) as a third parameter to `update()` method, each array holds three items : the column name as a string, the operator and the value. The second and the third items are optional, so you can pass only the id as an array, or you can pass an array of two items : the column name and the value. And here is some examples of passing an array : 
@@ -159,6 +172,7 @@ SQL Query :
 ```sql
 UPDATE `mytable` SET `first_name` = ?, `last_name` = ?, `age` = ? WHERE `mytable`.`age` >= ? AND `mytable`.`id` = ?
 ```
+or you can do this `[ ['age >= ', 18], [1] ]` to get the same result.
 ### Another way to update using `where()` method
 `where()` method holds three parameters the second and the third are optional, if you passed only one parameter, the `where()` method will understand that there's a field called id and you wanna update the table where its id equals to that parameter like this : 
 ```php
