@@ -322,13 +322,11 @@ Ahmed - Hendy
 and you can apply methods on "MareiCollection" like `first()`, `last()`, `toArray()`, `toJSON()` and `getItem()` like this :
  ```php
 $users = $db->table("users")->get()->toArray();
-}
 ```
 To get users as an array
 ```php
 $users = $db->table("users")->get()->toJSON();
 echo $users;
-}
 ```
 To get users as JSON and if you just echo the result, Marei DB class is smart enough to understand that you want to return a JSON, so you can get the same result in one single line like this :
 ```php
@@ -356,7 +354,11 @@ Or you can do it like this :
 $first_user = $db->table("users")->get()->first()->toArray();
 echo $first_user['first_name'];
 ```
-If you want to 
+If you want to get a specific row from `MareiCollection` use `getItem()` method and pass the item key like this :
+```php
+echo $db->table("users")->get()->getItem(0);
+```
+print the first row at users table as JSON
 #### `select()` Method : 
 If you want to select a specific column(s) use `select()` method, it holds column names as a string parameter separated by `,` like this : 
 ```php
