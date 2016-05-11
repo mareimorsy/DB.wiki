@@ -306,10 +306,10 @@ SQL Query :
 ```sql
 SELECT * FROM `mytable`
 ```
-it returns an associative array of arrays, each array represents a row of the table, so you can use `foreach` to loop throw `$rows` array and get each row separately like this : 
+It returns a collection called "MareiCollection" you can think of it like an array of objects, each object represents a row of the table, so you can use `foreach` to loop throw `$rows` array and get each row separately like this : 
  ```php
 foreach ($rows as $row) {
-	echo " {$row['first_name']} - {$row['last_name']} <br>";
+	echo " $rowfirst_name - $row->last_name <br>";
 }
 ```
 Output : 
@@ -319,6 +319,19 @@ Marei - Morsy
 Mohammed - Gharib 
 Ahmed - Hendy 
 ```
+and you can apply methods on "MareiCollection" like `first()`, `last()`, `toArray()`, `toJSON()` and `getItem()` like this :
+ ```php
+$users = $db->table("users")->get()->toArray();
+}
+```
+To get users as an array
+```php
+$users = $db->table("users")->get()->toJSON();
+echo $users;
+}
+```
+To get users as JSON and if you just echo the result, Marei DB class is smart enough to understand that you want to return a JSON, so you can get the same result in one single line like this :
+
 #### `select()` Method : 
 If you want to select a specific column(s) use `select()` method, it holds column names as a string parameter separated by `,` like this : 
 ```php
